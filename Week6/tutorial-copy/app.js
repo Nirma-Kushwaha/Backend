@@ -11,10 +11,12 @@ const app=express();
 
 // const PORT=3000;
 app.use(
+  app.use(
   cors({
-    origin: "http://localhost:5173",
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    origin: process.env.CORS_ORIGIN,
+    methods: process.env.CORS_METHOD?.split(","),
   }),
+)
 ); 
 
 app.use(loggers);
